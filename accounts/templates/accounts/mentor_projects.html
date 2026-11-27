@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mentor Projects - MentorHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0ff;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 { color: #6336a5; }
+
+        .project-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .status {
+            color: #d18a00;
+            font-weight: bold;
+        }
+
+        .review-button {
+            display: inline-block;
+            background: #6336a5;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .back {
+            color: #6336a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Assigned Student Projects</h1>
+        <p>View and review the projects assigned to you.</p>
+
+        {% for project in projects %}
+            <div class="project-card">
+                <h2>{{ project.title }}</h2>
+
+                <p><strong>Description:</strong> {{ project.description }}</p>
+                <p><strong>Domain:</strong> {{ project.domain }}</p>
+                <p><strong>Technology:</strong> {{ project.tech_stack }}</p>
+                <p><strong>Student:</strong> {{ project.student.user.username }}</p>
+
+                <p><strong>Status:</strong>
+                    <span class="status">{{ project.status|title }}</span>
+                </p>
+
+                <a class="review-button"
+                   href="{% url 'review_project' project.id %}">
+                    Review Project
+                </a>
+            </div>
+
+        {% empty %}
+            <p>No projects have been assigned to you yet.</p>
+        {% endfor %}
+
+        <a class="back" href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+    </div>
+</body>
+</html>

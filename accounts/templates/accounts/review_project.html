@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Project - MentorHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            color: #6336a5;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin: 12px 8px 0 0;
+        }
+
+        .approve {
+            background: #218838;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+
+        a {
+            color: #6336a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Review Student Project</h1>
+
+        <h2>{{ project.title }}</h2>
+        <p><strong>Description:</strong> {{ project.description }}</p>
+        <p><strong>Domain:</strong> {{ project.domain }}</p>
+        <p><strong>Technology:</strong> {{ project.tech_stack }}</p>
+        <p><strong>Current Status:</strong> {{ project.status|title }}</p>
+
+        <hr>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label><strong>Mentor Feedback / Comments:</strong></label>
+
+            <textarea
+                name="comment"
+                rows="5"
+                placeholder="Enter your feedback here..."
+            ></textarea>
+
+            <br>
+
+            <button class="approve" type="submit"
+                    name="decision" value="approved">
+                Approve Project
+            </button>
+
+            <button class="reject" type="submit"
+                    name="decision" value="rejected">
+                Reject Project
+            </button>
+        </form>
+
+        <br>
+        <a href="{% url 'mentor_projects' %}">Back to Projects</a>
+    </div>
+</body>
+</html>

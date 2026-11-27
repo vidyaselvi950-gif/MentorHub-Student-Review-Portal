@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coordinator - MentorHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f0ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #6336a5;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #6336a5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #6336a5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Coordinator Dashboard</h1>
+    <p>Assign mentors to student projects.</p>
+
+    {% for project in projects %}
+    <div class="project-card">
+
+        <h2>{{ project.title }}</h2>
+
+        <p><strong>Student:</strong>
+            {{ project.student.user.username }}
+        </p>
+
+        <p><strong>Status:</strong>
+            {{ project.status|title }}
+        </p>
+
+        <p><strong>Current Mentor:</strong>
+            {% if project.mentor %}
+                {{ project.mentor.user.username }}
+            {% else %}
+                Not assigned
+            {% endif %}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="hidden" name="project_id"
+                   value="{{ project.id }}">
+
+            <label><strong>Select Mentor:</strong></label>
+
+            <select name="mentor_id" required>
+                <option value="">Choose Mentor</option>
+
+                {% for mentor in mentors %}
+                <option value="{{ mentor.id }}">
+                    {{ mentor.user.username }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br>
+
+            <button type="submit">Assign Mentor</button>
+        </form>
+
+    </div>
+    {% empty %}
+        <p>No student projects available.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'dashboard' %}">Back to Dashboard</a></p>
+
+</div>
+</body>
+</html>

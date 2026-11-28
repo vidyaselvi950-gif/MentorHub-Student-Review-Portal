@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-ikq3@*_b)om8qg-%uvd%+(g&ni3w(wd%50kt4+h5(1t27^gq12
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['mentorhub-student-review-portal.onrender.com']
 
 
 # Application definition
